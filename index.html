@@ -24,16 +24,23 @@
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;position:relative}
 
-  /* ===== CSS-only intro (works without JS) ===== */
-  #loader{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;animation:loaderHide 0s linear 2.6s forwards}
+  /* ===== Intro: JS drives reveal AFTER counter hits 100% (CSS fallback when no JS) ===== */
+  #loader{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
   @keyframes loaderHide{to{opacity:0;visibility:hidden;pointer-events:none}}
   .ld-name{font-size:clamp(1.8rem,8vw,3.4rem);font-weight:800;letter-spacing:-1px;background:var(--grad);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 3s linear infinite}
   .ld-bar{width:min(260px,70vw);height:4px;border-radius:4px;background:#16203a;overflow:hidden}
-  .ld-fill{height:100%;width:0;background:var(--grad);background-size:250% 100%;border-radius:4px;animation:load 2.3s ease forwards,flow 2s linear infinite}
+  .ld-fill{height:100%;width:0;background:var(--grad);background-size:250% 100%;border-radius:4px;animation:flow 2s linear infinite;transition:width .12s linear}
   @keyframes load{to{width:100%}}
   .ld-pct{font-family:'Space Mono',monospace;color:var(--muted);font-size:14px;letter-spacing:2px}
-  .curtain{position:fixed;inset:0;z-index:999;background:var(--bg);transform:translateY(0);animation:curtainUp .9s cubic-bezier(.76,0,.24,1) 2.4s forwards;pointer-events:none}
+  .curtain{position:fixed;inset:0;z-index:999;background:var(--bg);transform:translateY(0);pointer-events:none}
   @keyframes curtainUp{to{transform:translateY(-100%)}}
+  /* JS-driven: reveal only once counter completes */
+  #loader.done{animation:loaderHide .45s ease forwards}
+  .curtain.done{animation:curtainUp .9s cubic-bezier(.76,0,.24,1) forwards}
+  /* Fallback when JS is disabled: time-based reveal so content still shows */
+  html:not(.js) #loader{animation:loaderHide 0s linear 2.6s forwards}
+  html:not(.js) .ld-fill{animation:load 2.3s ease forwards,flow 2s linear infinite}
+  html:not(.js) .curtain{animation:curtainUp .9s cubic-bezier(.76,0,.24,1) 2.4s forwards}
 
   /* living background */
   .orbs{position:fixed;inset:0;z-index:-3;overflow:hidden}
@@ -482,8 +489,24 @@
 <button id="toTop">↑</button>
 
 <script>
-  // loader percent — counts 0% -> 100% (loader hides via CSS at ~2.4s)
-  (function(){var p=0,el=document.getElementById('ldpct');if(!el)return;el.textContent='0%';var t=setInterval(function(){p+=Math.random()*7+3;if(p>=100){p=100;clearInterval(t)}el.textContent=Math.floor(p)+'%'},80)})();
+  // loader percent — counts 0% -> 100%, THEN reveals the page
+  (function(){
+    var el=document.getElementById('ldpct'),fill=document.querySelector('.ld-fill'),
+        loader=document.getElementById('loader'),curtain=document.querySelector('.curtain'),p=0;
+    if(!el){return}
+    el.textContent='0%';if(fill)fill.style.width='0%';
+    var t=setInterval(function(){
+      p+=Math.random()*7+3;if(p>100){p=100}
+      el.textContent=Math.floor(p)+'%';if(fill)fill.style.width=p+'%';
+      if(p>=100){
+        clearInterval(t);
+        setTimeout(function(){            // let the user see 100% for a beat
+          if(loader)loader.classList.add('done');
+          if(curtain)curtain.classList.add('done');
+        },450);
+      }
+    },80);
+  })();
 
   /* ===== Featured Projects data + render ===== */
   var projects=[
