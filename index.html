@@ -284,7 +284,7 @@
 </head>
 <body>
 
-<div id="loader"><div class="ld-name">Abdelhay Mahmoud</div><div class="ld-bar"><div class="ld-fill"></div></div><div class="ld-pct" id="ldpct">Loading…</div></div>
+<div id="loader"><div class="ld-name">Abdelhay Mahmoud</div><div class="ld-bar"><div class="ld-fill"></div></div><div class="ld-pct" id="ldpct">0%</div></div>
 <div class="curtain"></div>
 
 <div id="prog"></div>
@@ -482,8 +482,8 @@
 <button id="toTop">↑</button>
 
 <script>
-  // loader percent (cosmetic; loader hides via CSS regardless)
-  (function(){var p=0,el=document.getElementById('ldpct');var t=setInterval(function(){p+=Math.random()*9+4;if(p>=100){p=100;clearInterval(t)}el.textContent=Math.floor(p)+'%'},90)})();
+  // loader percent — counts 0% -> 100% (loader hides via CSS at ~2.4s)
+  (function(){var p=0,el=document.getElementById('ldpct');if(!el)return;el.textContent='0%';var t=setInterval(function(){p+=Math.random()*7+3;if(p>=100){p=100;clearInterval(t)}el.textContent=Math.floor(p)+'%'},80)})();
 
   /* ===== Featured Projects data + render ===== */
   var projects=[
@@ -516,7 +516,7 @@
     {
       title:"Acme Commerce Dashboard",
       category:"Dashboard",
-      status:"Complet
+      status:"Completed",
       role:"Full-Stack • Admin Panel",
       image:"Dashboard.png",
       hue:["#3ea8ff","#8b5cf6"],
