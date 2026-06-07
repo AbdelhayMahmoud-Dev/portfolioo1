@@ -107,11 +107,13 @@
   @keyframes swipe{0%,60%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
   .btn:hover,.btn:active{transform:translateY(-4px)}
   .btn-ghost:hover{border-color:var(--sky);color:var(--sky)}
-  /* premium secondary CTA — Get In Touch / CV (glassmorphism, not the primary gradient) */
-  .btn-secondary{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--text);border-color:rgba(34,211,238,.32);box-shadow:0 10px 30px -18px rgba(34,211,238,.55),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .15s,box-shadow .3s,border-color .3s,background .3s}
+  /* premium secondary CTA — glassmorphism. --b sets the accent (r,g,b); reused by both buttons */
+  .btn-secondary{--b:34,211,238;background:rgba(var(--b),.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--text);border-color:rgb(var(--b));box-shadow:0 8px 24px -16px rgba(var(--b),.25),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .15s,box-shadow .3s,border-color .3s,background .3s}
   .btn-secondary svg{color:var(--text)}
-  .btn-secondary:hover,.btn-secondary:active{color:var(--text);border-color:var(--cyan);background:color-mix(in srgb,var(--surface-2) 88%,var(--cyan));box-shadow:0 18px 42px -16px rgba(34,211,238,.7),0 0 0 1px rgba(34,211,238,.28),inset 0 1px 0 rgba(255,255,255,.07)}
+  .btn-secondary:hover,.btn-secondary:active{color:var(--text);background:rgba(var(--b),.15);box-shadow:0 16px 40px -14px rgba(var(--b),.45),0 0 0 1px rgba(var(--b),.4),inset 0 1px 0 rgba(255,255,255,.07)}
+  .btn-cv{--b:139,92,246}                      /* CV = purple glass variant */
   .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+  .btn-secondary:focus-visible{outline:2px solid rgb(var(--b))}
   .btn svg{width:18px;height:18px;flex-shrink:0}
   .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:translate(-50%,-50%) scale(0);animation:rip .6s ease-out;pointer-events:none}
   @keyframes rip{to{transform:translate(-50%,-50%) scale(14);opacity:0}}
@@ -331,7 +333,7 @@
     <div class="btns">
       <a href="#work" class="btn btn-primary mag">View My Work ↗</a>
       <a href="#contact" class="btn btn-secondary mag">Get In Touch ✉</a>
-      <a href="harshibar_s_resume (2).pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary mag" aria-label="Open my CV in a new tab">
+      <a href="harshibar_s_resume (2).pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-cv mag" aria-label="Open my CV in a new tab">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
         CV
       </a>
